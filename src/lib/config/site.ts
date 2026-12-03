@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
   supportedFutureLocales: ['en', 'hi', 'es', 'de', 'fr', 'pt'] as const,
   adsEnabled: process.env.NEXT_PUBLIC_ADS_ENABLED === 'true',
   adsenseClientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || '',
-  gaMeasurementId: 'G-XXXXXXXXXX',
+  gaMeasurementId: 'G-0YCTHZF71R',
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || '',
   sentryDsn: process.env.NEXT_PUBLIC_SENTRY_DSN || '',
 } as const;
