@@ -1,32 +1,107 @@
-export const SITE_CONFIG = {
-  brandName: process.env.NEXT_PUBLIC_BRAND_NAME || 'Calqube',
-  tagline: process.env.NEXT_PUBLIC_BRAND_TAGLINE || 'Every calculation. One place.',
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || 'https://calqube.site').replace(/\/$/, ''),
-  description:
-    'Free online calculators for education, personal finance, loans, business, salary, health, construction, travel, technology, mathematics, date & time, and agriculture.',
-  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'support@calqube.site',
-  defaultLocale: 'en',
-  supportedFutureLocales: ['en', 'hi', 'es', 'de', 'fr', 'pt'] as const,
-  adsEnabled: process.env.NEXT_PUBLIC_ADS_ENABLED === 'true',
-  adsenseClientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || '',
-  gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '',
-  gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || '',
-  sentryDsn: process.env.NEXT_PUBLIC_SENTRY_DSN || '',
-} as const;
 
-export const POPULAR_SEARCH_KEYWORDS = [
-  'Percentage Calculator',
-  'CGPA to Percentage',
-  'SIP Calculator',
-  'EMI Calculator',
-  'BMI Calculator',
-  'Age Calculator',
-  'GST Calculator',
-  'Compound Interest',
-  'CTC to In-hand Salary',
-  'Paint Calculator',
-  'Subnet Calculator',
-  'Scientific Calculator',
-  'GTU CPI to Percentage',
-  'VNSGU CGPA to Percentage',
-] as const;
+import type { Metadata } from 'next';
+import Script from 'next/script';
+import { Footer } from '@/components/Footer';
+import { Navbar } from '@/components/Navbar';
+import { SITE_CONFIG } from '@/lib/config/site';
+import './globals.css';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.siteUrl),
+  title: {
+    default: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.tagline}`,
+    template: '%s',
+  },
+  description: SITE_CONFIG.description,
+  openGraph: {
+    type: 'website',
+    siteName: SITE_CONFIG.brandName,
+    title: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.tagline}`,
+    description: SITE_CONFIG.description,
+    url: SITE_CONFIG.siteUrl,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.tagline}`,
+    description: SITE_CONFIG.description,
+  },
+  verification: SITE_CONFIG.gscVerification
+    ? { google: SITE_CONFIG.gscVerification }
+    : undefined,
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const orgLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_CONFIG.brandName,
+    url: SITE_CONFIG.siteUrl,
+    logo: `${SITE_CONFIG.siteUrl}/icon.svg`,
+    email: SITE_CONFIG.supportEmail,
+    description: SITE_CONFIG.description,
+  };
+
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link
+          rel="preconnect"
+          href="https://fonts.googleapis.com"
+        />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+
+      <body className="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+
+        {/* Organization Structured Data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(orgLd),
+          }}
+        />
+
+        {/* Google Analytics 4 */}
+        {SITE_CONFIG.gaMeasurementId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${SITE_CONFIG.gaMeasurementId}`}
+              strategy="afterInteractive"
+            />
+
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${SITE_CONFIG.gaMeasurementId}', {
+                  anonymize_ip: true
+                });
+              `}
+            </Script>
+          </>
+        )}
+
+        <Navbar />
+
+        <main className="min-h-[75vh]">
+          {children}
+        </main>
+
+        <Footer />
+      </body>
+    </html>
+  );
+}
