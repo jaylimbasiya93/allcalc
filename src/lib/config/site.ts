@@ -1,3 +1,4 @@
+
 export const SITE_CONFIG = {
   brandName: process.env.NEXT_PUBLIC_BRAND_NAME || 'Calqube',
   tagline: process.env.NEXT_PUBLIC_BRAND_TAGLINE || 'Every calculation. One place.',
@@ -9,7 +10,7 @@ export const SITE_CONFIG = {
   supportedFutureLocales: ['en', 'hi', 'es', 'de', 'fr', 'pt'] as const,
   adsEnabled: process.env.NEXT_PUBLIC_ADS_ENABLED === 'true',
   adsenseClientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || '',
-  gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '',
+  gaMeasurementId: 'G-XXXXXXXXXX',
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || '',
   sentryDsn: process.env.NEXT_PUBLIC_SENTRY_DSN || '',
 } as const;
