@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { Footer } from '@/components/Footer';
-import { HilltopAd } from '@/components/HilltopAd';
 import { Navbar } from '@/components/Navbar';
 import { SITE_CONFIG } from '@/lib/config/site';
 import './globals.css';
@@ -77,23 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )}
 
         <Navbar />
-        <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-6 lg:flex-row lg:items-start lg:pr-6">
-          <main className="min-h-[75vh] min-w-0 flex-1">{children}</main>
-          <div className="no-print w-full shrink-0 px-4 lg:sticky lg:top-20 lg:w-[300px] lg:px-0 lg:py-6">
-            <HilltopAd
-              zoneId="7687297"
-              variant="sidebar"
-              src="//juvenilechoice.com/b.X/VLsrd/GQl/0BYiWJcp/-e/m-9YuKZCUilJkqPQTZcf2DOKDrcMyvOwThcRtSN/zvY/4/NIzpMlwqM/QS"
-            />
-          </div>
-        </div>
-        <div className="no-print mx-auto mt-4 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <HilltopAd
-            zoneId="7687321"
-            variant="bottom"
-            src="//juvenilechoice.com/b.XGV/szdGGHlA0tYTW_cS/leHmc9/uCZ_UIlJkfP/TYcG2tO/DEcpzrMIjBETtmNnz/Yp4ANazCMoybNuQL"
-          />
-        </div>
+        <main className="min-h-[75vh]">{children}</main>
         <Footer />
       </body>
     </html>
