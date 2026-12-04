@@ -9,7 +9,7 @@ export const SITE_CONFIG = {
   defaultLocale: 'en',
   supportedFutureLocales: ['en', 'hi', 'es', 'de', 'fr', 'pt'] as const,
   adsEnabled: process.env.NEXT_PUBLIC_ADS_ENABLED === 'true',
-  adsenseClientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || '',
+  adsenseClientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-5227582150380500',
   gaMeasurementId: 'G-0YCTHZF71R',
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || '',
   sentryDsn: process.env.NEXT_PUBLIC_SENTRY_DSN || '',
